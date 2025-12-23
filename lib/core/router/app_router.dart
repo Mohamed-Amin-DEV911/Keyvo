@@ -1,35 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:keyvo/core/utils/onboarding_storage.dart';
+import 'package:keyvo/features/auth/presentation/pages/sign_up_page.dart';
+import 'package:keyvo/features/auth/presentation/pages/verify_email_page.dart';
 import 'package:keyvo/features/onboarding/presentation/pages/onboarding_page_view.dart';
-import '../../features/auth/presentation/pages/auth_gate.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+
+CustomTransitionPage slide(Widget child) {
+  return CustomTransitionPage(
+    child: child,
+    transitionsBuilder: (context, animation, _, child) {
+      return SlideTransition(
+        position: Tween(
+          begin: const Offset(1, 0),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      );
+    },
+  );
+}
 
 class AppRouter {
   static final router = GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(path: '/', builder: (_, __) => const OnboardingDecider()),
-      GoRoute(path: '/auth', builder: (_, __) => const AuthGate()),
+      GoRoute(
+        path: '/',
+        pageBuilder: (_, __) => slide(const OnboardingPageView()),
+      ),
+      GoRoute(path: '/login', pageBuilder: (_, __) => slide(const LoginPage())),
+      GoRoute(
+        path: '/signup',
+        pageBuilder: (_, __) => slide(const SignupPage()),
+      ),
+      GoRoute(
+        path: '/verify',
+        pageBuilder: (_, __) => slide(const VerifyEmailPage()),
+      ),
     ],
   );
-}
-
-class OnboardingDecider extends StatelessWidget {
-  const OnboardingDecider({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: OnboardingStorage.isCompleted(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        return snapshot.data! ? const AuthGate() : const OnboardingPageView();
-      },
-    );
-  }
 }

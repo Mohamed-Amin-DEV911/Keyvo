@@ -1,72 +1,47 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../bloc/auth_bloc.dart';
-import '../bloc/auth_event.dart';
-import '../bloc/auth_state.dart';
+import 'package:go_router/go_router.dart';
+import 'package:keyvo/core/widgets/buttons/app_primary_button.dart';
+import 'package:keyvo/core/widgets/buttons/secondary_outline_button.dart';
+import 'package:keyvo/core/widgets/inputs/app_input.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Welcome to KEYVO',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                'Welcome Back\nReady to hit the road.',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 32),
-              _GoogleButton(),
-              const SizedBox(height: 16),
-              _AuthError(),
+              const SizedBox(height: 24),
+              AppInput(hint: 'Email Address', controller: emailController),
+              const SizedBox(height: 12),
+              AppInput(
+                hint: 'Password',
+                isPassword: true,
+                controller: passwordController,
+              ),
+              const SizedBox(height: 24),
+              PrimaryButton(text: 'Login', onPressed: () {}),
+              const SizedBox(height: 12),
+              SecondaryOutlineButton(
+                label: 'Sign up',
+                onPressed: () => context.push('/signup'),
+              ),
+              const Spacer(),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _GoogleButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: () {
-          context.read<AuthBloc>().add(GoogleSignInRequested());
-        },
-        child: const Text('Continue with Google'),
-      ),
-    );
-  }
-}
-
-class _AuthError extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<AuthBloc, AuthState>(
-      builder: (context, state) {
-        if (state is AuthLoading) {
-          return const CircularProgressIndicator();
-        }
-        if (state is AuthError) {
-          return Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: Text(
-              state.message,
-              style: const TextStyle(color: Colors.red),
-            ),
-          );
-        }
-        return const SizedBox.shrink();
-      },
     );
   }
 }

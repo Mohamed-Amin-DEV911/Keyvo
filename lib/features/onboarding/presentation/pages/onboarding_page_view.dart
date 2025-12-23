@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:keyvo/core/constants/images.dart';
 import 'package:keyvo/core/widgets/buttons/app_primary_button.dart';
 import '../widgets/onboarding_page.dart';
@@ -22,7 +23,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
       image: Kimages.onboarding2,
       title: 'Lets Start\nA New Experience\nWith Car rental.',
       description:
-          '\n\n\n\n\n\nDiscover your next adventure with KEYVO. '
+          '\n\n\n\n\n\n\n\n\n\nDiscover your next adventure with KEYVO. '
           'We’re here to provide you with a seamless car rental experience.',
     ),
   ];
@@ -63,9 +64,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
                             duration: const Duration(milliseconds: 250),
                             curve: Curves.easeInOut,
                           )
-                        : () {
-                            // TODO: navigate to login
-                          };
+                        : context.push('/signup');
                   },
                 ),
               ],

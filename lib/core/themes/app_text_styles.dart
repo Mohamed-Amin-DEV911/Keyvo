@@ -39,8 +39,8 @@ class AppTextStyles {
   );
 
   static final onboardingSubtitle = GoogleFonts.roboto(
-    fontSize: 16,
-    fontWeight: FontWeight.normal,
+    fontSize: 15,
+    fontWeight: FontWeight.w400,
     color: Colors.white,
     height: 1.6,
   );
