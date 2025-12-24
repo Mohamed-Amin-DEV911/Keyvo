@@ -32,18 +32,18 @@ class AppTheme {
         ),
 
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(color: Kcolors.stroke),
         ),
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(color: Kcolors.stroke),
         ),
 
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Kcolors.primary),
+          borderRadius: BorderRadius.circular(20),
+          borderSide: const BorderSide(color: Kcolors.textPrimary, width: 2),
         ),
 
         hintStyle: const TextStyle(color: Kcolors.textSecondary, fontSize: 14),

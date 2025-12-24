@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:keyvo/core/themes/app_colors.dart';
 import 'package:keyvo/core/themes/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/router/app_router.dart';
@@ -34,13 +33,7 @@ class KeyvoApp extends StatelessWidget {
           return MaterialApp.router(
             title: 'KEYVO',
 
-            theme: ThemeData(
-              useMaterial3: false,
-              scaffoldBackgroundColor: Kcolors.background,
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Kcolors.background,
-              ),
-            ),
+            theme: AppTheme.light(),
             darkTheme: AppTheme.light(),
             themeMode: ThemeMode.system,
             routerConfig: AppRouter.router,

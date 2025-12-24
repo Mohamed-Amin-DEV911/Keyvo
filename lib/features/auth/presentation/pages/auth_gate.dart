@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:keyvo/features/auth/presentation/pages/home_page.dart';
+import 'package:keyvo/features/home/presentation/pages/home_page.dart';
 import 'package:keyvo/features/onboarding/presentation/pages/onboarding_page_view.dart';
 
 import '../bloc/auth_bloc.dart';

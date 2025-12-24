@@ -31,10 +31,13 @@ class InputField extends StatelessWidget {
       decoration: InputDecoration(
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         suffixIcon: suffix,
-
+        // enabledBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(10.r),
+        //   borderSide: const BorderSide(color: Colors.black, width: 2),
+        // ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10.r),
-          borderSide: const BorderSide(color: Colors.black),
+          borderSide: const BorderSide(color: Colors.black, width: 2),
         ),
         hintText: label,
         hintStyle: KtextStyles.subtitleSmall,

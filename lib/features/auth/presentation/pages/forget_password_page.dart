@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:keyvo/core/constants/icons.dart';
+import 'package:keyvo/core/themes/app_colors.dart';
 import 'package:keyvo/core/themes/app_text_styles.dart';
 import 'package:keyvo/core/widgets/buttons/app_buttons.dart.dart';
 import 'package:keyvo/core/widgets/inputs/input_field.dart';
@@ -29,6 +30,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          onPressed: context.pop,
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Kcolors.textPrimary,
+          ),
+        ),
         automaticallyImplyLeading: false,
         centerTitle: true,
         title: SvgPicture.asset(Kicons.logoBlack, width: 110.w),
