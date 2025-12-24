@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:keyvo/features/auth/presentation/pages/home_page.dart';
+import 'package:keyvo/features/onboarding/presentation/pages/onboarding_page_view.dart';
 
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_state.dart';
-import 'login_page.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
@@ -27,7 +27,7 @@ class AuthGate extends StatelessWidget {
           return const HomePage();
         }
 
-        return const LoginPage();
+        return const OnboardingPageView();
       },
     );
   }

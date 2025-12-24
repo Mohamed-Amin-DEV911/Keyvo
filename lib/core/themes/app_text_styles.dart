@@ -1,47 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'app_colors.dart';
 
-class AppTextStyles {
-  static final h1 = GoogleFonts.roboto(
-    fontSize: 50,
+class KtextStyles {
+  // Headlines
+  static final h1 = TextStyle(
+    fontSize: 40.sp,
     fontWeight: FontWeight.w600,
+    color: Kcolors.textPrimary,
   );
 
-  static final h2 = GoogleFonts.roboto(
-    fontSize: 30,
+  static final h2 = TextStyle(
+    fontSize: 30.sp,
     fontWeight: FontWeight.w600,
+    color: Kcolors.textPrimary,
   );
 
-  static final body = GoogleFonts.roboto(
-    fontSize: 14,
+  // Subtitles
+  static final subtitleLarge = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    color: Kcolors.textPrimary,
+  );
+
+  static final subtitleSmall = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    color: Kcolors.textSecondary,
+  );
+
+  // Body
+  static final bodyRegular = TextStyle(
+    fontSize: 14.sp,
     fontWeight: FontWeight.w400,
+    color: Kcolors.textPrimary,
   );
 
-  static final subtitle = GoogleFonts.roboto(
-    fontSize: 16,
+  static final bodyMedium = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    color: Kcolors.textPrimary,
+  );
+
+  // Button text
+  static final buttonLarge = TextStyle(
+    fontSize: 18.sp,
     fontWeight: FontWeight.w600,
+    color: Colors.white,
   );
 
-  static final button = GoogleFonts.roboto(
-    fontSize: 16,
+  static final buttonMedium = TextStyle(
+    fontSize: 16.sp,
     fontWeight: FontWeight.w600,
+    color: Colors.white,
   );
 
-  static TextStyle onPrimaryLight = button.copyWith(color: Colors.white);
-
-  static TextStyle onPrimaryDark = button.copyWith(color: Colors.black);
-
-  static final onboardingTitle = GoogleFonts.roboto(
-    fontSize: 48,
-    fontWeight: FontWeight.w900,
+  static final buttonSmall = TextStyle(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
     color: Colors.white,
-    height: 1.2,
-  );
-
-  static final onboardingSubtitle = GoogleFonts.roboto(
-    fontSize: 15,
-    fontWeight: FontWeight.w400,
-    color: Colors.white,
-    height: 1.6,
   );
 }

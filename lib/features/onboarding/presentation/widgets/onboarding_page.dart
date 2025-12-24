@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:keyvo/core/constants/images.dart';
 import 'package:keyvo/core/themes/app_spacing.dart';
 import 'package:keyvo/core/themes/app_text_styles.dart';
@@ -42,8 +43,8 @@ class OnboardingPage extends StatelessWidget {
 
                 // Logo
                 Container(
-                  width: 60,
-                  height: 60,
+                  width: 60.w,
+                  height: 60.h,
                   decoration: const BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
@@ -51,15 +52,25 @@ class OnboardingPage extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: AppSpacing.xl),
-                Text(title, style: AppTextStyles.onboardingTitle),
+                SizedBox(height: AppSpacing.xl.h),
+                Text(
+                  title,
+                  style: KtextStyles.h1.copyWith(color: Colors.white),
+                ),
 
                 if (description != null) ...[
-                  const SizedBox(height: 12),
-                  Text(description!, style: AppTextStyles.onboardingSubtitle),
+                  SizedBox(height: 12.h),
+                  Text(
+                    description!,
+                    style: KtextStyles.subtitleSmall.copyWith(
+                      color: Colors.white,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
                 ],
 
-                const SizedBox(height: 28),
+                SizedBox(height: 28.h),
               ],
             ),
           ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:keyvo/core/constants/images.dart';
-import 'package:keyvo/core/widgets/buttons/app_primary_button.dart';
+import 'package:keyvo/core/widgets/buttons/app_buttons.dart.dart';
 import '../widgets/onboarding_page.dart';
 import '../widgets/page_indicator.dart';
 import '../../domain/onboarding_page_data.dart';
@@ -23,8 +23,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
       image: Kimages.onboarding2,
       title: 'Lets Start\nA New Experience\nWith Car rental.',
       description:
-          '\n\n\n\n\n\n\n\n\n\nDiscover your next adventure with KEYVO. '
-          'We’re here to provide you with a seamless car rental experience.',
+          '\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiscover your next adventure with KEYVO. We’re here to provide you with a seamless car rental experience. Let’s get started on your journey.',
     ),
   ];
 
@@ -56,8 +55,8 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
               children: [
                 PageIndicator(count: pages.length, index: index),
                 const SizedBox(height: 20),
-                PrimaryButton(
-                  text: index == 0 ? 'Next' : 'Get Started',
+                AppButtons.primary(
+                  label: index == 0 ? 'Next' : 'Get Started',
                   onPressed: () {
                     index == 0
                         ? controller.nextPage(

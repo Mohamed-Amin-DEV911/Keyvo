@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:keyvo/features/auth/presentation/pages/sign_up_page.dart';
-import 'package:keyvo/features/auth/presentation/pages/verify_email_page.dart';
+import 'package:keyvo/features/auth/presentation/pages/email_verification_page.dart';
+import 'package:keyvo/features/auth/presentation/pages/login_page.dart';
+import 'package:keyvo/features/auth/presentation/pages/signup_page.dart';
 import 'package:keyvo/features/onboarding/presentation/pages/onboarding_page_view.dart';
-import '../../features/auth/presentation/pages/login_page.dart';
 
 CustomTransitionPage slide(Widget child) {
   return CustomTransitionPage(
@@ -28,14 +28,14 @@ class AppRouter {
         path: '/',
         pageBuilder: (_, __) => slide(const OnboardingPageView()),
       ),
-      GoRoute(path: '/login', pageBuilder: (_, __) => slide(const LoginPage())),
+      GoRoute(path: '/login', pageBuilder: (_, __) => slide(const LogInPage())),
       GoRoute(
         path: '/signup',
-        pageBuilder: (_, __) => slide(const SignupPage()),
+        pageBuilder: (_, __) => slide(const SignUpPage()),
       ),
       GoRoute(
         path: '/verify',
-        pageBuilder: (_, __) => slide(const VerifyEmailPage()),
+        pageBuilder: (_, __) => slide(const EmailVerificationPage()),
       ),
     ],
   );
