@@ -66,7 +66,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   InputField(
                     validator: Validator.passwordValidator,
                     controller: _passwordController,
-                    inputType: TextInputType.emailAddress,
+                    inputType: TextInputType.visiblePassword,
                     isPassword: true,
                     label: "Password",
                     suffix: IconButton(
@@ -98,7 +98,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   AppButtons.secondary(
                     label: "LOGIN",
                     onPressed: () {
-                      context.push('/login');
+                      context.pushReplacement('/login');
                     },
                   ),
                   SizedBox(height: 18.h),

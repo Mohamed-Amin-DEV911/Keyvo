@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:keyvo/features/auth/presentation/pages/email_verification_page.dart';
+import 'package:keyvo/features/auth/presentation/pages/forget_password_page.dart';
 import 'package:keyvo/features/auth/presentation/pages/login_page.dart';
 import 'package:keyvo/features/auth/presentation/pages/signup_page.dart';
 import 'package:keyvo/features/onboarding/presentation/pages/onboarding_page_view.dart';
@@ -36,6 +37,10 @@ class AppRouter {
       GoRoute(
         path: '/verify',
         pageBuilder: (_, __) => slide(const EmailVerificationPage()),
+      ),
+      GoRoute(
+        path: '/forgetPassword',
+        pageBuilder: (_, __) => slide(const ForgetPasswordPage()),
       ),
     ],
   );

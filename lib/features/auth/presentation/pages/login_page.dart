@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:keyvo/core/constants/icons.dart';
+import 'package:keyvo/core/constants/images.dart';
 import 'package:keyvo/core/themes/app_colors.dart';
 import 'package:keyvo/core/themes/app_text_styles.dart';
 import 'package:keyvo/core/widgets/buttons/app_buttons.dart.dart';
@@ -68,7 +69,7 @@ class _LogInPageState extends State<LogInPage> {
                   InputField(
                     validator: Validator.passwordValidator,
                     controller: _passwordController,
-                    inputType: TextInputType.emailAddress,
+                    inputType: TextInputType.visiblePassword,
                     isPassword: true,
                     label: "Password",
                     suffix: IconButton(
@@ -107,7 +108,7 @@ class _LogInPageState extends State<LogInPage> {
 
                       TextButton(
                         onPressed: () {
-                          //TODO: Forgot Password
+                          context.push('/forgetPassword');
                         },
                         child: Text(
                           "Forgot Password?",
@@ -133,7 +134,36 @@ class _LogInPageState extends State<LogInPage> {
                   AppButtons.secondary(
                     label: "SIGNUP",
                     onPressed: () {
-                      context.push('/signup');
+                      context.pushReplacement('/signup');
+                    },
+                  ),
+                  SizedBox(height: 18.h),
+                  //--OR--
+                  Row(
+                    children: [
+                      Expanded(child: Divider(color: Kcolors.stroke)),
+                      Text('  or  ', style: KtextStyles.subtitleSmall),
+                      Expanded(child: Divider(color: Kcolors.stroke)),
+                    ],
+                  ),
+                  SizedBox(height: 18.h),
+
+                  //--GOOGLE--
+                  AppButtons.secondary(
+                    icon: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(Kimages.google, width: 30.w),
+                        SizedBox(width: 10.w),
+                        Text(
+                          "Continue with Google",
+                          style: KtextStyles.subtitleLarge,
+                        ),
+                      ],
+                    ),
+
+                    onPressed: () {
+                      //TODO: GOOGLE SIGNUP
                     },
                   ),
                 ],
